@@ -8,10 +8,11 @@ Built around Peter Naur's *Programming as Theory Building*: the thinking lives w
 
 ## Installation
 
-Install globally with the [Skills CLI](https://skills.sh/):
+Copy `SKILL.md` into your local skills directory (global or project-scoped):
 
 ```bash
-npx skills add manhattantea/design-index-skill -g
+mkdir -p ~/.agents/skills/design-index
+cp SKILL.md ~/.agents/skills/design-index/SKILL.md
 ```
 
 Invoke explicitly with `/design-index`.
@@ -21,15 +22,14 @@ Invoke explicitly with `/design-index`.
 ## How It Works
 
 1. **Hydrate & Align (`/design-index <task, bug, or design question>`)**: reads `.design-index/INDEX.md`, loads the 2–3 matching topic cards (plus `global.md` only when inherited), jumps straight to live code via stable symbol/tag anchors, and aligns before planning or editing.
-2. **Organic Updates**: as decisions evolve (e.g., switching double-click to single-click), `/design-index` updates affected cards directly on disk, moves retired approaches into `Ruled Out:` with `Re-open only if:` triggers, repairs moved `Map:` paths silently, and re-syncs `INDEX.md`.
-3. **Public Yet Shielded**: `.design-index/` is tracked in Git with a human-facing `README.md` for GitHub readers, while repo-root `.ignore` hides it from routine `rg`/`fd` searches during unrelated queries.
+2. **Organic Updates**: as decisions evolve (e.g., switching double-click to single-click), `/design-index` updates affected cards directly on disk, moves retired approaches into `Ruled Out:` with `Re-open only if:` triggers, repairs moved `Map:` paths, and re-syncs `INDEX.md`.
+3. **Visible & Git-Tracked**: `.design-index/` is tracked in Git as standard markdown with a human-facing `README.md` for repository readers, keeping all repository search and commit workflows unchanged.
 
 ---
 
 ## Layout
 
 ```text
-.ignore                           # includes `.design-index/` so routine rg/fd skip it
 .design-index/
   README.md                       # human-facing explainer (skipped by the skill)
   INDEX.md                        # derived 1-line-per-card concept dictionary
